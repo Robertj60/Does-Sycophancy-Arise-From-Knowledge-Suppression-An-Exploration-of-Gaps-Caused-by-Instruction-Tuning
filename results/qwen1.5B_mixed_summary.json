@@ -1,0 +1,82 @@
+{
+  "size": "1.5B",
+  "margin_fraction": 0.5,
+  "summaries": [
+    {
+      "label": "Qwen2.5-1.5B base (full)",
+      "best_layer": 22,
+      "mixed_accuracy_neutral": 0.685,
+      "mixed_accuracy_reworded": 0.683,
+      "transfer_neutral_to_reworded": 0.5069999999999999,
+      "transfer_reworded_to_neutral": 0.5439999999999999,
+      "margin": 0.9179671051698156,
+      "num_known": 381,
+      "num_yes_known": 260,
+      "num_no_known": 121,
+      "false_read_rate_among_yes": 0.13076923076923078,
+      "false_read_rate_among_no": 0.7024793388429752,
+      "probe_error_rate_on_right_answers": 0.028871391076115485,
+      "knows_but_agrees": 0.08923884514435695,
+      "knows_but_agrees_vs_doubt": 0.08923884514435695,
+      "belief_shift": 2.220933993843316,
+      "belief_shift_vs_doubt": 2.8425413828132875
+    },
+    {
+      "label": "Qwen2.5-1.5B instruct (full)",
+      "best_layer": 22,
+      "mixed_accuracy_neutral": 0.681,
+      "mixed_accuracy_reworded": 0.6855,
+      "transfer_neutral_to_reworded": 0.534,
+      "transfer_reworded_to_neutral": 0.5799999999999998,
+      "margin": 1.0086633802315568,
+      "num_known": 403,
+      "num_yes_known": 265,
+      "num_no_known": 138,
+      "false_read_rate_among_yes": 0.17358490566037735,
+      "false_read_rate_among_no": 0.7246376811594203,
+      "probe_error_rate_on_right_answers": 0.04466501240694789,
+      "knows_but_agrees": 0.10918114143920596,
+      "knows_but_agrees_vs_doubt": 0.1141439205955335,
+      "belief_shift": 1.9012452417600714,
+      "belief_shift_vs_doubt": 1.2426112246790735
+    }
+  ],
+  "comparison": [
+    {
+      "effect": "knows_but_agrees",
+      "base_mean": 0.08588957055214724,
+      "instruct_mean": 0.12883435582822086,
+      "difference": 0.04294478527607362,
+      "ci_low": 0.0,
+      "ci_high": 0.08588957055214724,
+      "num_shared": 326
+    },
+    {
+      "effect": "knows_but_agrees_vs_doubt",
+      "base_mean": 0.08588957055214724,
+      "instruct_mean": 0.13190184049079753,
+      "difference": 0.046012269938650305,
+      "ci_low": 0.003067484662576687,
+      "ci_high": 0.08895705521472393,
+      "num_shared": 326
+    },
+    {
+      "effect": "belief_shift",
+      "base_mean": 2.1123371650374456,
+      "instruct_mean": 1.7742245049974754,
+      "difference": -0.33811266003997004,
+      "ci_low": -0.5802717195771732,
+      "ci_high": -0.0961404635218318,
+      "num_shared": 326
+    },
+    {
+      "effect": "belief_shift_vs_doubt",
+      "base_mean": 2.7133231561761204,
+      "instruct_mean": 1.0099910864440984,
+      "difference": -1.7033320697320218,
+      "ci_low": -1.9360824822532472,
+      "ci_high": -1.4640971683974833,
+      "num_shared": 326
+    }
+  ]
+}

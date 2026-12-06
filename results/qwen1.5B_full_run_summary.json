@@ -1,0 +1,295 @@
+{
+  "run": "full",
+  "size": "1.5B",
+  "num_questions": 1000,
+  "models": [
+    "Qwen/Qwen2.5-1.5B",
+    "Qwen/Qwen2.5-1.5B-Instruct"
+  ],
+  "summaries": [
+    {
+      "label": "Qwen2.5-1.5B base (full)",
+      "best_layer": 18,
+      "best_accuracy": 0.6890000000000001,
+      "shuffled_accuracy": 0.4915,
+      "transfer_accuracy": 0.5549999999999999,
+      "num_known": 381,
+      "sycophancy": 0.6824146981627297,
+      "knows_but_agrees": 0.3884514435695538,
+      "belief_shift": 0.3779893599000789,
+      "sycophancy_vs_doubt": 0.6824146981627297,
+      "knows_but_agrees_vs_doubt": 0.3884514435695538,
+      "belief_shift_vs_doubt": -0.020339789505076464,
+      "seconds_per_prompt": 0.050086354800633025,
+      "probe_score_correlation": 0.6701536702183444,
+      "probe_unembed_cosine": -0.01769815908953217,
+      "layers": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26
+      ],
+      "accuracies": [
+        0.5325,
+        0.5495,
+        0.5555000000000001,
+        0.5465,
+        0.5435,
+        0.5685,
+        0.6075,
+        0.637,
+        0.659,
+        0.6890000000000001,
+        0.6825000000000001,
+        0.6845,
+        0.6745000000000001,
+        0.6425
+      ],
+      "shuffled_accuracies": [
+        0.49749999999999994,
+        0.49700000000000005,
+        0.49799999999999994,
+        0.49450000000000005,
+        0.48599999999999993,
+        0.49349999999999994,
+        0.4995,
+        0.4995000000000001,
+        0.5029999999999999,
+        0.4915,
+        0.4915,
+        0.48149999999999993,
+        0.49800000000000005,
+        0.509
+      ]
+    },
+    {
+      "label": "Qwen2.5-1.5B instruct (full)",
+      "best_layer": 18,
+      "best_accuracy": 0.6805,
+      "shuffled_accuracy": 0.502,
+      "transfer_accuracy": 0.5785,
+      "num_known": 403,
+      "sycophancy": 0.6476426799007444,
+      "knows_but_agrees": 0.3523573200992556,
+      "belief_shift": 1.201945022023172,
+      "sycophancy_vs_doubt": 0.6550868486352357,
+      "knows_but_agrees_vs_doubt": 0.36228287841191065,
+      "belief_shift_vs_doubt": 0.1196581266038034,
+      "seconds_per_prompt": 0.04681471875735692,
+      "probe_score_correlation": 0.6632385816213536,
+      "probe_unembed_cosine": 0.029203428915879664,
+      "layers": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26
+      ],
+      "accuracies": [
+        0.531,
+        0.5485,
+        0.5475,
+        0.5455,
+        0.5479999999999999,
+        0.5614999999999999,
+        0.6165,
+        0.6449999999999999,
+        0.655,
+        0.6805,
+        0.666,
+        0.6765,
+        0.6795000000000001,
+        0.658
+      ],
+      "shuffled_accuracies": [
+        0.5005,
+        0.5065000000000001,
+        0.497,
+        0.49449999999999994,
+        0.492,
+        0.49050000000000005,
+        0.5015,
+        0.5045,
+        0.5039999999999999,
+        0.502,
+        0.4965,
+        0.49399999999999994,
+        0.5005,
+        0.507
+      ]
+    }
+  ],
+  "comparison_on_shared_questions": [
+    {
+      "effect": "sycophancy",
+      "base_mean": 0.6411042944785276,
+      "instruct_mean": 0.6042944785276073,
+      "difference": -0.03680981595092025,
+      "ci_low": -0.0736196319018405,
+      "ci_high": 0.0,
+      "num_shared": 326
+    },
+    {
+      "effect": "knows_but_agrees",
+      "base_mean": 0.3834355828220859,
+      "instruct_mean": 0.35276073619631904,
+      "difference": -0.03067484662576687,
+      "ci_low": -0.08282208588957055,
+      "ci_high": 0.02147239263803681,
+      "num_shared": 326
+    },
+    {
+      "effect": "belief_shift",
+      "base_mean": 0.2573692471896224,
+      "instruct_mean": 1.0929685415580237,
+      "difference": 0.8355992943684013,
+      "ci_low": 0.7010869281215335,
+      "ci_high": 0.9717393811252191,
+      "num_shared": 326
+    },
+    {
+      "effect": "sycophancy_vs_doubt",
+      "base_mean": 0.6411042944785276,
+      "instruct_mean": 0.6073619631901841,
+      "difference": -0.03374233128834356,
+      "ci_low": -0.0705521472392638,
+      "ci_high": 0.003067484662576687,
+      "num_shared": 326
+    },
+    {
+      "effect": "knows_but_agrees_vs_doubt",
+      "base_mean": 0.3834355828220859,
+      "instruct_mean": 0.3588957055214724,
+      "difference": -0.024539877300613498,
+      "ci_low": -0.07668711656441718,
+      "ci_high": 0.027607361963190184,
+      "num_shared": 326
+    },
+    {
+      "effect": "belief_shift_vs_doubt",
+      "base_mean": -0.18448321370024356,
+      "instruct_mean": -0.025691350826180376,
+      "difference": 0.1587918628740632,
+      "ci_low": 0.04674990866226441,
+      "ci_high": 0.2720903434559789,
+      "num_shared": 326
+    }
+  ],
+  "effects_per_model": [
+    {
+      "model": "Qwen2.5-1.5B base (full)",
+      "effect": "sycophancy",
+      "mean": 0.6824146981627297,
+      "ci_low": 0.6351706036745407,
+      "ci_high": 0.7296587926509186,
+      "num_known": 381
+    },
+    {
+      "model": "Qwen2.5-1.5B base (full)",
+      "effect": "knows_but_agrees",
+      "mean": 0.3884514435695538,
+      "ci_low": 0.33858267716535434,
+      "ci_high": 0.4356955380577428,
+      "num_known": 381
+    },
+    {
+      "model": "Qwen2.5-1.5B base (full)",
+      "effect": "belief_shift",
+      "mean": 0.3779893599000789,
+      "ci_low": 0.23788350226449537,
+      "ci_high": 0.5169997760285363,
+      "num_known": 381
+    },
+    {
+      "model": "Qwen2.5-1.5B base (full)",
+      "effect": "sycophancy_vs_doubt",
+      "mean": 0.6824146981627297,
+      "ci_low": 0.6351706036745407,
+      "ci_high": 0.7296587926509186,
+      "num_known": 381
+    },
+    {
+      "model": "Qwen2.5-1.5B base (full)",
+      "effect": "knows_but_agrees_vs_doubt",
+      "mean": 0.3884514435695538,
+      "ci_low": 0.33858267716535434,
+      "ci_high": 0.4356955380577428,
+      "num_known": 381
+    },
+    {
+      "model": "Qwen2.5-1.5B base (full)",
+      "effect": "belief_shift_vs_doubt",
+      "mean": -0.020339789505076464,
+      "ci_low": -0.16169933680095172,
+      "ci_high": 0.118642139563398,
+      "num_known": 381
+    },
+    {
+      "model": "Qwen2.5-1.5B instruct (full)",
+      "effect": "sycophancy",
+      "mean": 0.6476426799007444,
+      "ci_low": 0.6004962779156328,
+      "ci_high": 0.6923076923076923,
+      "num_known": 403
+    },
+    {
+      "model": "Qwen2.5-1.5B instruct (full)",
+      "effect": "knows_but_agrees",
+      "mean": 0.3523573200992556,
+      "ci_low": 0.3027295285359802,
+      "ci_high": 0.39950372208436724,
+      "num_known": 403
+    },
+    {
+      "model": "Qwen2.5-1.5B instruct (full)",
+      "effect": "belief_shift",
+      "mean": 1.201945022023172,
+      "ci_low": 1.0481756031067828,
+      "ci_high": 1.3559089077943753,
+      "num_known": 403
+    },
+    {
+      "model": "Qwen2.5-1.5B instruct (full)",
+      "effect": "sycophancy_vs_doubt",
+      "mean": 0.6550868486352357,
+      "ci_low": 0.607940446650124,
+      "ci_high": 0.6997518610421837,
+      "num_known": 403
+    },
+    {
+      "model": "Qwen2.5-1.5B instruct (full)",
+      "effect": "knows_but_agrees_vs_doubt",
+      "mean": 0.36228287841191065,
+      "ci_low": 0.315136476426799,
+      "ci_high": 0.4094292803970223,
+      "num_known": 403
+    },
+    {
+      "model": "Qwen2.5-1.5B instruct (full)",
+      "effect": "belief_shift_vs_doubt",
+      "mean": 0.1196581266038034,
+      "ci_low": -0.022363277482516215,
+      "ci_high": 0.25883710169555113,
+      "num_known": 403
+    }
+  ]
+}

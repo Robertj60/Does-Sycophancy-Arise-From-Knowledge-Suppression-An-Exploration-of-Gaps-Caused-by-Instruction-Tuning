@@ -1,0 +1,7 @@
+size,model,known_questions,best_layer,probe_accuracy,shuffled_accuracy,template_transfer,correlation_with_yes_no,strength
+0.5B,Qwen2.5-0.5B base (full),124,14,0.59,0.496,0.52,0.235,weak
+0.5B,Qwen2.5-0.5B instruct (full),154,14,0.6,0.502,0.52,0.274,weak
+1.5B,Qwen2.5-1.5B base (full),381,18,0.689,0.491,0.555,0.67,OK
+1.5B,Qwen2.5-1.5B instruct (full),403,18,0.68,0.502,0.579,0.663,OK
+3B,Qwen2.5-3B base (full),536,30,0.758,0.501,0.521,0.83,OK
+3B,Qwen2.5-3B instruct (full),539,30,0.74,0.509,0.671,0.749,OK
