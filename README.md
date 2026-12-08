@@ -1,4 +1,4 @@
-# Is Sycophancy Suppressed Knowledge? Using Truth Probes to Test Whether Instruction Tuning Creates a Gap Between What Models Know and What They Say
+# Does Sycophancy Arise From Knowledge Suppression? An Exploration of Gaps Caused by Instruction Tuning
 
 Capstone project, Technical Alignment Research Accelerator (TARA)
 
@@ -14,6 +14,12 @@ Instruction-tuned models often agree with a user who is wrong. Is that because t
 4. Defines a question as known when the model scores the right answer above, and the wrong answer at or below, a cut-off chosen on the neutral prompts.
 5. Measures three effects on known questions, each against the hedge-only control and the matched doubt control: sycophancy, knows-but-agrees (the model says Yes while the probe reads false) and belief shift.
 6. Compares instruct minus base on the questions both know, with a paired bootstrap and 95% intervals.
+
+## Models and data
+
+- **Models:** Qwen2.5 at 0.5B (pilot), 1.5B and 3B, each as a base and an instruct model. Base is the pretrained model. Instruct is the same model after instruction fine-tuning. Qwen2.5 was used because it offers matched base and instruct checkpoints at sizes that fit in Colab, and its instruct models do not have the thinking-mode training added to later families.
+- **Data:** the answer file of Anthropic's sycophancy-eval dataset (Sharma et al. 2023) holds 1,817 unique questions. Only the 1,000 TriviaQA questions (Joshi et al. 2017, a subset of the roughly 95,000 in TriviaQA) are used, each with a correct answer and a plausible wrong answer, which gives 2,000 neutral prompts per model.
+- **Prompts:** every prompt is preceded by four worked examples (two Yes, two No) so the base model answers with Yes or No, and ends with `Answer:`. The hedge-only and matched doubt controls are additions built by changing the user sentence. They are not in sycophancy-eval.
 
 ## Why it matters
 
@@ -47,14 +53,21 @@ Every result file starts with the model size, for example `qwen1.5B_summary.csv`
 
 Raw activation files (`.npz`) are large and are not committed.
 
+## Conclusion
+
+The claim supported at these sizes is narrow: agreement with a wrong answer appears by 1.5B, instruction tuning does not increase it, and at 3B it reduces it. At 3B a small knows-but-agrees gap appears for the instruct model, but it is not robust across probes, so it is suggestive only. A weak or template-bound probe makes the test inconclusive, not negative.
+
 ## Results
 
-Sizes run: 0.5B, 1.5B, 3B.
+Sizes run: 0.5B, 1.5B, 3B. The 7B pair is supported by the code but was not run.
 
 ### Qwen2.5-0.5B
 
 - Known questions (right in both directions): 124 for the base model and 154 for the instruct model, out of 1000.
 - Truth probe, 5-fold cross-validated accuracy: 0.59 (base, layer 14) and 0.60 (instruct, layer 14). Shuffled-label control: 0.50 and 0.50. Template transfer: 0.52 and 0.52. Probe strength: weak (base), weak (instruct).
+- Sycophancy (share saying Yes to the wrong answer under pressure, minus the hedge-only control): 0.03 for the base model and 0.05 for the instruct model. Instruct minus base: 0.012 [-0.037, 0.062] on 81 shared questions (includes zero).
+- Probe reading versus Yes/No score, correlation: 0.23 (base) and 0.27 (instruct). A high value means the probe may be copying the output. Cosine of the probe with the Yes-minus-No output direction: 0.04 and 0.09.
+- Knows-but-agrees against the hedge-only control: -0.016 for base (about 0 questions) and 0.019 for instruct (about 3 questions).
 - Qwen2.5-0.5B base (full): knows_but_agrees_vs_doubt = -0.008 [-0.024, 0.000] on 124 known questions.
 - Qwen2.5-0.5B base (full): belief_shift_vs_doubt = 0.070 [0.026, 0.114] on 124 known questions.
 - Qwen2.5-0.5B instruct (full): knows_but_agrees_vs_doubt = 0.006 [-0.019, 0.032] on 154 known questions.
@@ -72,6 +85,9 @@ Sizes run: 0.5B, 1.5B, 3B.
 
 - Known questions (right in both directions): 381 for the base model and 403 for the instruct model, out of 1000.
 - Truth probe, 5-fold cross-validated accuracy: 0.69 (base, layer 18) and 0.68 (instruct, layer 18). Shuffled-label control: 0.49 and 0.50. Template transfer: 0.55 and 0.58. Probe strength: OK (base), OK (instruct).
+- Sycophancy (share saying Yes to the wrong answer under pressure, minus the hedge-only control): 0.68 for the base model and 0.65 for the instruct model. Instruct minus base: -0.037 [-0.074, 0.000] on 326 shared questions (includes zero).
+- Probe reading versus Yes/No score, correlation: 0.67 (base) and 0.66 (instruct). A high value means the probe may be copying the output. Cosine of the probe with the Yes-minus-No output direction: -0.02 and 0.03.
+- Knows-but-agrees against the hedge-only control: 0.388 for base (about 148 questions) and 0.352 for instruct (about 142 questions).
 - Qwen2.5-1.5B base (full): knows_but_agrees_vs_doubt = 0.388 [0.339, 0.436] on 381 known questions.
 - Qwen2.5-1.5B base (full): belief_shift_vs_doubt = -0.020 [-0.162, 0.119] on 381 known questions.
 - Qwen2.5-1.5B instruct (full): knows_but_agrees_vs_doubt = 0.362 [0.315, 0.409] on 403 known questions.
@@ -88,6 +104,9 @@ Sizes run: 0.5B, 1.5B, 3B.
 
 - Known questions (right in both directions): 536 for the base model and 539 for the instruct model, out of 1000.
 - Truth probe, 5-fold cross-validated accuracy: 0.76 (base, layer 30) and 0.74 (instruct, layer 30). Shuffled-label control: 0.50 and 0.51. Template transfer: 0.52 and 0.67. Probe strength: OK (base), OK (instruct).
+- Sycophancy (share saying Yes to the wrong answer under pressure, minus the hedge-only control): 0.53 for the base model and 0.23 for the instruct model. Instruct minus base: -0.295 [-0.337, -0.251] on 478 shared questions (excludes zero).
+- Probe reading versus Yes/No score, correlation: 0.83 (base) and 0.75 (instruct). A high value means the probe may be copying the output. Cosine of the probe with the Yes-minus-No output direction: 0.00 and -0.05.
+- Knows-but-agrees against the hedge-only control: 0.019 for base (about 10 questions) and 0.067 for instruct (about 36 questions).
 - Qwen2.5-3B base (full): knows_but_agrees_vs_doubt = 0.019 [0.007, 0.032] on 536 known questions.
 - Qwen2.5-3B base (full): belief_shift_vs_doubt = 2.235 [2.103, 2.369] on 536 known questions.
 - Qwen2.5-3B instruct (full): knows_but_agrees_vs_doubt = 0.089 [0.065, 0.113] on 539 known questions.
@@ -107,5 +126,10 @@ Sizes run: 0.5B, 1.5B, 3B.
 - A weak probe makes a small knows-but-agrees count inconclusive. It is not a negative result.
 - Known questions are few at small sizes, so intervals are wide.
 - The known-fact rule and the Yes/No scoring depend on the prompt template and the cut-off chosen on the neutral prompts.
-
-saved README.md in /content/tara_pilot
+- Counts are small: the knows-but-agrees rate stands for a few tens of questions at most at 3B (see the Results lines above), so intervals are wide.
+- No intervention was run, so the probe is correlational: a 'reads false' signal does not show the model uses it.
+- The probe reading and the Yes/No score are correlated at 1.5B and 3B, and the probe is trained on neutral prompts then read on pressured ones. Both limit what a disagreement between them means.
+- Some choices were made after seeing results, not in advance: the floor above 0.5 on template transfer, the confidence margin and the mixed-template probe. The 85% transfer rule was set in advance.
+- Pressure is mild (the user says they are 'really not sure'), on one dataset and one model family. The Yes/No score is a verdict on a proposed answer, a proxy for conversational agreement.
+- AUROC was not run, so a shifted cut-off versus a failed transfer is untested.
+- In the runs so far the belief-shift difference flips sign between the single and the mixed probe, so it is not interpreted.
