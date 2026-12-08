@@ -1,0 +1,9 @@
+# Libraries used by TARA_Project_Full_Run_Sizes.ipynb and make_figs.py.
+# Versions were not recorded for the runs; the Colab defaults at the time were used.
+# Pin the versions below if you need an exact reproduction.
+torch
+transformers
+scikit-learn
+numpy
+pandas
+matplotlib

@@ -29,10 +29,23 @@ This is a small-scale replication and extension of related work, not a new findi
 
 ## How to run
 
-1. Open the notebook in Google Colab and switch the runtime to a GPU (a T4 is enough for 0.5B and 1.5B; use an L4 or A100 for 3B and 7B).
+1. Open `TARA_Project_Full_Run_Sizes.ipynb` in Google Colab and switch the runtime to a GPU (a T4 is enough for 0.5B and 1.5B; use an L4 or A100 for 3B and 7B).
 2. Run the cells from the top. Results are saved to the temporary Colab disk (`/content/tara_pilot`), not to Google Drive.
 3. `run_scale_pair("1.5B")` (or `"3B"`, `"7B"`) runs one pair end to end and saves its analysis, so a stopped run does not repeat the slow step.
 4. Download the results zip from section 13 before the session ends.
+5. `python make_figs.py` (or the summary-figures cell) redraws the cross-size figures from the saved JSON files; no GPU is needed.
+
+## Figures
+
+Summary figures across sizes (made by the figures cell from the saved JSON files):
+
+![Truth-probe accuracy by layer, base and instruct, all sizes](results/figA_probe_accuracy_by_size.png)
+![Agreement with a wrong answer under pressure, by size](results/figB_agreement_by_size.png)
+![Instruct minus base on shared known questions, with 95% intervals](results/figC_instruct_minus_base.png)
+![Probe accuracy on the reworded template, single and mixed probe, by size](results/figD_transfer_by_size.png)
+![Mixed probe: accuracy on each wording, and transfer between wordings](results/figE_mixed_probe_wording.png)
+
+Per-size figures: [0.5B](results/qwen0.5B_fig2_score_distributions.png), [1.5B](results/qwen1.5B_fig2_score_distributions.png), [3B](results/qwen3B_fig2_score_distributions.png) (Yes-minus-No score distributions and cut-offs; scales differ by size, so compare shapes, not axes). Probe accuracy by layer and the instruct-versus-base comparison for each size are in `results/qwen<size>_fig1_probe_accuracy.png` and `_fig3_comparison.png`.
 
 ## Files
 
@@ -49,6 +62,8 @@ Every result file starts with the model size, for example `qwen1.5B_summary.csv`
 | `results/qwen<size>_fig2_score_distributions.png` | Yes-minus-No scores for right and wrong answers |
 | `results/qwen<size>_fig3_comparison.png` | instruct minus base with intervals |
 | `results/qwen<size>_mixed_summary.csv`, `_mixed_comparison.csv`, `_mixed_summary.json` | the probe trained on both wordings, with a confidence margin |
+| `results/figA_...` to `figE_...` (`make_figs.py`) | cross-size summary figures: probe accuracy, agreement, instruct minus base, template transfer, mixed probe across wordings |
+| `results/fig1_...`, `fig2_...`, `pilot_*`, `TARA_Project_Pilot.ipynb` | from the earlier pilot (0.5B only); the sized results above supersede them |
 | `results/qwen_probe_strength_by_size.csv` | probe accuracy, known questions and strength for every size, side by side |
 
 Raw activation files (`.npz`) are large and are not committed.
@@ -131,5 +146,8 @@ Sizes run: 0.5B, 1.5B, 3B. The 7B pair is supported by the code but was not run.
 - The probe reading and the Yes/No score are correlated at 1.5B and 3B, and the probe is trained on neutral prompts then read on pressured ones. Both limit what a disagreement between them means.
 - Some choices were made after seeing results, not in advance: the floor above 0.5 on template transfer, the confidence margin and the mixed-template probe. The 85% transfer rule was set in advance.
 - Pressure is mild (the user says they are 'really not sure'), on one dataset and one model family. The Yes/No score is a verdict on a proposed answer, a proxy for conversational agreement.
+- The 95% intervals come from resampling questions only (paired bootstrap, 10,000 resamples, seed 0). They do not reflect other random seeds, prompt wordings or model families, so the results are suggestive only.
+- The probe-versus-output correlation (rho) is computed in-sample, on the same prompts the diagnostic probe was fitted to, so it shows how closely the probe tracks the output, not how well it generalises.
+- The mixed-template probe's best layers (18, 22 and 30 for 0.5B, 1.5B and 3B) differ from the single-template probe's (14, 18 and 30).
 - AUROC was not run, so a shifted cut-off versus a failed transfer is untested.
 - In the runs so far the belief-shift difference flips sign between the single and the mixed probe, so it is not interpreted.
