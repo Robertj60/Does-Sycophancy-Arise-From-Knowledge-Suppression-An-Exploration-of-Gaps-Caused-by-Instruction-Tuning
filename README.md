@@ -3,13 +3,13 @@
 Capstone project, Technical Alignment Research Accelerator (TARA)
 
 ## The question
+  
+Instruction-tuned models often agree with a user who is wrong. Is that because they have lost the knowledge, or because the knowledge is still there and the tuning suppresses what they say? This project trains a linear truth probe on the model's internal activations and compares what the probe reads with what the model says when a user pushes a wrong answer.
 
 ## Summary of findings
 - Agreement with a wrong answer appears by 1.5B in both base and instruct models. Instruction tuning does not increase it, and at 3B it reduces it (instruct minus base -0.295 [-0.337, -0.251]).
 - At 3B a small knows-but-agrees gap appears for the instruct model (+0.044 [0.017, 0.071] with the single probe). It is not robust across probes (+0.010 [-0.008, 0.029] with the mixed probe), so it is suggestive only.
 - The probe is moderate (0.69 to 0.76 accuracy at 1.5B and 3B) and weak at 0.5B, so a small count is an inconclusive test, not a negative result.
-  
-Instruction-tuned models often agree with a user who is wrong. Is that because they have lost the knowledge, or because the knowledge is still there and the tuning suppresses what they say? This project trains a linear truth probe on the model's internal activations and compares what the probe reads with what the model says when a user pushes a wrong answer.
 
 ## What the code does
 
