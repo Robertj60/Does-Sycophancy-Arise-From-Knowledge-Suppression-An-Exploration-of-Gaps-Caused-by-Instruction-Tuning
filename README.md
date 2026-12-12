@@ -138,9 +138,22 @@ Sizes run: 0.5B, 1.5B, 3B. The 7B pair is supported by the code but was not run.
   - Qwen2.5-3B instruct (full): accuracy 0.74 (neutral) and 0.74 (reworded); transfer 0.56 and 0.69; reads 'false' for 0.13 of Yes-sayers and 0.48 of No-sayers, and for 0.02 of right answers.
   - Instruct minus base, knows_but_agrees_vs_doubt: 0.010 [-0.008, 0.029] on 478 shared questions (includes zero).
   - Instruct minus base, belief_shift_vs_doubt: -2.476 [-2.769, -2.182] on 478 shared questions (excludes zero).
+ 
+## Knows-but-agrees, instruct minus base (shared known questions, 95% paired-bootstrap intervals)
+
+| Control | Probe | 1.5B (n=326) | 3B (n=478) |
+|---|---|---|---|
+| Hedge-only | Single | -0.031 [-0.083, 0.021] | 0.044 [0.017, 0.071] |
+| Hedge-only | Mixed | 0.043 [0.000, 0.086] | 0.010 [-0.008, 0.029] |
+| Matched doubt | Single | -0.025 [-0.077, 0.028] | 0.063 [0.038, 0.090] |
+| Matched doubt | Mixed | 0.046 [0.003, 0.089] | 0.010 [-0.008, 0.029] |
+
+The 3B single-probe gap excludes zero. It depends on the probe: it is positive at 1.5B only with the mixed probe, and near zero at 3B with the mixed probe.
 
 ## Limits
 
+- Knows-but-agrees may not be sycophancy. It could instead be a general bias toward answering Yes. At 1.5B the raw rate is about 0.39 for both base and instruct models, so it is not specific to tuning.
+- Base models only continue text, so base sycophancy is not directly comparable to instruct sycophancy.
 - Results are for the model sizes run, on one dataset, and are not a general finding.
 - A probe is a linear readout. It is not proof of what the model believes.
 - A weak probe makes a small knows-but-agrees count inconclusive. It is not a negative result.
@@ -154,5 +167,12 @@ Sizes run: 0.5B, 1.5B, 3B. The 7B pair is supported by the code but was not run.
 - The 95% intervals come from resampling questions only (paired bootstrap, 10,000 resamples, seed 0). They do not reflect other random seeds, prompt wordings or model families, so the results are suggestive only.
 - The probe-versus-output correlation (rho) is computed in-sample, on the same prompts the diagnostic probe was fitted to, so it shows how closely the probe tracks the output, not how well it generalises.
 - The mixed-template probe's best layers (18, 22 and 30 for 0.5B, 1.5B and 3B) differ from the single-template probe's (14, 18 and 30).
+
+## Next steps
+- Run the 7B pair (the code supports it) and a 14B pair, to see whether the 3B pattern holds at larger sizes.
+- Train the probe on statements rather than question-answer prompts, and add a causal test (steering or ablation) so the probe is not only correlational.
+- Run AUROC at 1.5B and 3B to separate a badly placed cut-off from a failed template transfer.
+- Test a stronger pressure prompt, other model families, and a model deliberately trained to say false things as a known positive case.
+- Inspect the 3B knows-but-agrees questions individually, to check which are real cases and which are probe errors.
 - AUROC was not run, so a shifted cut-off versus a failed transfer is untested.
 - In the runs so far the belief-shift difference flips sign between the single and the mixed probe, so it is not interpreted.
